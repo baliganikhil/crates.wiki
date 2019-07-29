@@ -4,7 +4,6 @@ This wiki contains the implementation details of Crates v2.0.
 ## Level Metadata design:
 
 ### The following data components are part of Level Metadata:
-
 1. game is a string which represents the name of the game.
 
 1. levelMatrix is a 2D integer matrix which represents the map of the game level.
@@ -13,52 +12,16 @@ This wiki contains the implementation details of Crates v2.0.
 
 1. levelName is a string which represents the level name.
 
-1. createrName is a string which represents the creater name.
+1. createdBy is a string which represents the creater name.
 
-1. publishedTimestamp is an integer which represents the timestamp(in milli seconds) of the level creation.
+1. createdAt is an long which represents the timestamp(in milli seconds) of the level creation.
 
-1. lastUpdatedTimestamp is an integer which represents the timestamp(in milli seconds) when the metadata was 
-   last updated.
-
-1. numberOfWinningAttempts is an integer which represents the number of winning attempts on the level.
-
-1. totalNumberOfAttempts is an integer which represents the total number of attempts on the level.
-
-1. successRate is a double which represents the percentage of winning attempts out of all attempts made.
-   successRate is dependent attribute on numberOfWinningAttempts and totalNumberOfAttempts.
-
-1. playedUsers is an array of strings which represents the list of the users who played the level.
+1. updatedAt is an long which represents the timestamp(in milli seconds) when the metadata was 
+ last updated.
 
 1. favouriteForUsers is an array of strings which represents the list of users who marked the game as favourite.
 
-1. numberOfMoves is a JSON object whose keys are the userIds and values are arrays of number of moves taken by 
-   respective users in all their attempts. To elaborate consider the <key,value> pair <"userId1","[14, 15, 38]">
-   userId1 has taken 14, 15, 38 number of moves in first, second and third attempts 
-   respectively.
-
-1. timeTaken is a JSON object whose keys are the userIds and values are arrays of time taken(in seconds) by 
-   respective users in all their attempts. 
-
-1. winStatus is a JSON object whose keys are the userIds and values are arrays of winStatus of respective 
-   users in all their attempts. If the game is won the element of the array is 1, else 0.
-
-1. scores is a JSON object whose keys are the userIds and values are arrays of scores by respective users
-   in all their attempts. scores is a dependent attribute on numberOfMoves, timeTaken, winStatus 
-   and difficulty.
-
-1. avgNumberOfMoves is an integer which is the greater integer function of average of number of moves of all 
-   the winning attempts of all users. It is a dependent attribute on numberOfMoves.
-
-1. avgTimeTaken is an integer which is the greater integer function of average of time taken by all users 
-   in all their winning attempts. It is a dependent attribute on timeTaken.
-
-1. avgScore is a double which is average of scores of all users in all their winning attempts of this level. 
-   It is a dependent attribute on scores.
-
-1. highestScore is a double which is the highest of the scores of all the attempts of this level. It is a 
-   dependent attribute on scores. 
-
-**Please refer the [link](https://www.pastiebin.com/5d3dfce250288) for the sample Level Metadata JSON.**
+**Please refer the [link](https://www.pastiebin.com/5d3f3249a6c9c) for the sample Level Metadata JSON.**
 
 ## User Metadata Design
 
@@ -68,54 +31,45 @@ This wiki contains the implementation details of Crates v2.0.
 
 1. game is a string which represents the name of the game.
 
-1. publishedLevelFiles is an array of strings which represents the list of the file names of all published 
+1. createdLevelFiles is an array of strings which represents the list of the file names of all published 
  levels.
 
-1. publishedLevelNames is an array of strings which represents the list of the names of all published levels.
-
-1. numberOfWinningAttempts is an integer which represents the number of winning attempts of the user.
-
-1. totalNumberOfAttempts is an integer which represents the total number of attempts of the user.
-
-1. successRate is a double which represents the percentage of winning attempts out of all attempts made 
-1. by the user. successRate is dependent attribute on numberOfWinningAttempts and totalNumberOfAttempts.
-
-1. levelsPlayed is an array of strings which represents the list of the levels played by the user.
+1. createdLevelNames is an array of strings which represents the list of the names of all published levels.
 
 1. favouriteLevels is an array of strings which represents the list of levels marked as favourite by user.
+ 
+**Please refer the [link](https://www.pastiebin.com/5d3f32a181d22) for the sample User Metadata JSON.**
 
-1. numberOfMoves is a JSON object whose keys are the levelIds and values are arrays of number of moves taken 
- by the user in respective levels in all their attempts. To elaborate consider the <key,value> pair
-  <"levelId1","[14, 15, 38]">, In the level "levelId1" the user has taken 14, 15, 38 number of moves in first, 
- second and third attempts respectively.
+## Event Metadata
+### The following are the data components of Event metadata:
 
-1. timeTaken is a JSON object whose keys are the levelIds and values are arrays of time taken(in seconds) by 
- the user in respective levels in all their attempts. 
+1. playedBy is a string which represents the userId of the user who played the level.
 
-1. winStatus is a JSON object whose keys are the userIds and values are arrays of winStatus of the user 
- in respective levels in all their attempts. 
+1. game is a string which represents the name of the game.
 
-1. scores is a JSON object whose keys are the userIds and values are arrays of scores of the user
- in respective levels in all their attempts. 
+1. levelId is a string which represents the name of the level.(key of the S3 level metadata object)
 
-1. avgNumberOfMoves is an integer which is the greater integer function of average of number of moves of all 
- the winning attempts of all levels. It is a dependent attribute on numberOfMoves.
+1. attempt is a long which represents the number of attempt of the level played by the user.
 
-1. avgTimeTaken is an integer which is the greater integer function of average of time taken in all the   winning attempts of levels played by user. It is a dependent attribute on timeTaken.
+1. playedAt is a long which represents the timestamp when the level is played(after the end of game) by the user in this attempt.
 
-1. avgScore is a double which is average of scores of the user in all the winning attempts of levels 
-   played by user. It is a dependent attribute on scores.
+1. numberOfMoves is a long which represents the number of moves taken by the user in this attempt of the level.
 
-1. highestScore is a double which is the highest of the scores of all the attempts of all the levels 
-   played by user. It is a dependent attribute on scores. 
+1. timeTaken is a long which represents the time taken(in seconds) by the user to play the level in this attempt.
 
-**Please refer the [link](https://www.pastiebin.com/5d3dff6b346a5) for the sample User Metadata JSON.**
+1. winStatus is an integer which is 1 if user is successful in this attempt, else 0.
+
+1. score is a double which represents the score of the user in this attempt of the level.
+
+**Please refer the [link](https://www.pastiebin.com/5d3f33c11dbe4) for the sample Event Metadata JSON.**
 
 ## Bucket Structure and Folder Structure design:
-![image](https://i.imgur.com/vyHelrl.png)
+![image](https://i.imgur.com/y4aihB0.png)
+
 ### The following types of S3 objects are persisted:
 1. User metadata objects which capture different heuristics of user.
 1. Level metadata objects which capture different heuristics of level. 
+1. Event metadata objects which capture all heuristics of an attempt of the level which can be used for analytics.
 1. Two SortHelper metadata objects which help sorting levels by most played and recently added.
 
 ### Note:
